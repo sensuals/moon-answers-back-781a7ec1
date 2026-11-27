@@ -30,6 +30,8 @@ def main() -> None:
     text = ENTRY
     assert "\n" not in text, "entry must be a single line"
     assert 1 <= len(text) <= 240, "entry must be 1 to 240 characters"
+    assert text == text.strip(), "entry must not start or end with whitespace"
+    assert "  " not in text, "entry must not contain double spaces"
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
